@@ -5226,7 +5226,7 @@ function updatePlayerBalanceShield(p)
 									end
 								end, 49)
 								p.balance_shield_button_tac = "balance_shield_button_tac"
-								p:addCustomButton("Tactical",p.balance_shield_button_tac,_("buttonTactical","Balance Shields",function()
+								p:addCustomButton("Tactical",p.balance_shield_button_tac,_("buttonTactical","Balance Shields"),function()
 									local average_shield = (p:getShieldLevel(0) + p:getShieldLevel(1)) / 2
 									p:setShields(average_shield,average_shield)
 									p:setEnergy(p:getEnergy() - p:getMaxEnergy() * .05)
