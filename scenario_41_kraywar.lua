@@ -6377,6 +6377,7 @@ function addFreighters()
 end
 function addFreighter(freighter_type,ship)
 	local ships_key = _("scienceDB","Ships")
+	local freighter_key = _("scienceDB","Freighter")
 	local freighter_db = addFreighters()
 	local pers_freighter_1_key = "Personnel Freighter 1"
 	local equip_freighter_2_key = "Equipment Freighter 2"
