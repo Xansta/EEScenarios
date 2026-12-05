@@ -5455,6 +5455,9 @@ function updateAttackForce()
 		end
 	end
 	if clean_list then
+		if original_kraylor_attack_human_count == nil then
+			original_kraylor_attack_human_count = #kraylor_attack_human
+		end
 		if #kraylor_attack_human / original_kraylor_attack_human_count < .15 then
 			if kraylor_headquarters:isValid() then
 				fleetSpawnFaction = "Kraylor"
