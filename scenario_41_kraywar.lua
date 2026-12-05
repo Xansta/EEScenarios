@@ -3526,6 +3526,7 @@ function updatePlayerSoftTemplate(p)
 	if temp_type_name ~= nil then
 		local p_stat = player_ship_stats[temp_type_name]
 		if p_stat ~= nil then
+			p.shipScore = player_ship_stats[temp_type_name].strength
 			p.maxCargo = p_stat.cargo
 			p.cargo = p.maxCargo
 			p:setMaxScanProbeCount(p_stat.probes)
