@@ -14,10 +14,16 @@
 require("utils.lua")
 --	Initialization functions
 function init()
-	scenario_version = "2.0.0"
-	ee_version = "2023.06.17"
-	print(string.format("    ----    Scenario: What the Dickens    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
-	print(_VERSION)
+	scenario_version = "2.1.1"
+	ee_version = "2024.12.08"
+	scenario_name = "What the Dickens"
+	getScriptStorage():set("scenario_name", scenario_name)
+	storage = getScriptStorage()
+	storage.gatherStats = gatherStats
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
+	if _VERSION ~= nil then
+		print("Lua version:",_VERSION)
+	end
 	diagnostic = false
 	setSettings()
 	stationFaction = "Human Navy"
@@ -41,7 +47,7 @@ function init()
 	stationDevonshire:setCallSign("Devonshire"):setPosition(-82000, -59000):setCommsScript(""):setCommsFunction(commsStation)
 	stationCavendish = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction)
 	stationCavendish:setCallSign("Cavendish"):setPosition(-77000, -36000):setCommsScript(""):setCommsFunction(commsStation)
-	stationFoundling = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction)
+	stationFoundling = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction):setCommsScript(""):setCommsFunction(commsStation)
 	stationFoundling:setCallSign("Foundling"):setPosition(-5000, -63000):setDescription(_("scienceDescription-station", "Medical research and support"))
 	stationSoho = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction):setCommsScript(""):setCommsFunction(commsStation)
 	stationSoho:setCallSign("Soho"):setPosition(-40000, -28000):setCommsScript(""):setCommsFunction(commsStation)
@@ -49,7 +55,7 @@ function init()
 	stationGrosvenor:setCallSign("Grosvenor"):setPosition(-92000, -12000):setCommsScript(""):setCommsFunction(commsStation)
 	stationPentonville = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction)
 	stationPentonville:setCallSign("Pentonville"):setPosition(50, -78000):setCommsScript(""):setCommsFunction(commsStation)
-	stationCovent = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction)
+	stationCovent = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction):setCommsScript(""):setCommsFunction(commsStation)
 	stationCovent:setCallSign("Covent"):setPosition(-15000, -14000):setDescription(_("scienceDescription-station", "Hydroponics and plant life"))
 	stationCheshire = SpaceStation():setTemplate("Small Station"):setFaction(stationFaction):setCommsScript(""):setCommsFunction(commsStation)
 	stationCheshire:setCallSign("Cheshire"):setPosition(23000, -23000):setDescription(_("scienceDescription-station", "Cheese, food, drink"))
@@ -257,6 +263,14 @@ function init()
 	end)
 	wfv = "end of init"
 end
+function gatherStats()
+	local stat_list = {}
+	stat_list.scenario = {name = scenario_name, version = scenario_version}
+	stat_list.times = {}
+	stat_list.times.game = {}
+	return stat_list
+end
+
 function createRandomAlongArc(object_type, amount, x, y, distance, startArc, endArcClockwise, randomize)
 -- Create amount of objects of type object_type along arc
 -- Center defined by x and y
@@ -279,7 +293,7 @@ function createRandomAlongArc(object_type, amount, x, y, distance, startArc, end
 			local ax = x + math.cos(radialPoint / 180 * math.pi) * pointDist
 			local ay = y + math.sin(radialPoint / 180 * math.pi) * pointDist
 			local obj = object_type():setPosition(ax,ay)
-			if obj.typeName == "Asteroid" then
+			if isObjectType(obj,"Asteroid") then
 				obj:setSize(random(10,800))
 				VisualAsteroid():setPosition(ax + random(-500,500),ay + random(-500,500)):setSize(random(10,800))
 				VisualAsteroid():setPosition(ax + random(-500,500),ay + random(-500,500)):setSize(random(10,800))
@@ -291,7 +305,7 @@ function createRandomAlongArc(object_type, amount, x, y, distance, startArc, end
 			local ax = x + math.cos(radialPoint / 180 * math.pi) * pointDist
 			local ay = y + math.sin(radialPoint / 180 * math.pi) * pointDist
 			local obj = object_type():setPosition(ax,ay)
-			if obj.typeName == "Asteroid" then
+			if isObjectType(obj,"Asteroid") then
 				obj:setSize(random(10,800))
 				VisualAsteroid():setPosition(ax + random(-500,500),ay + random(-500,500)):setSize(random(10,800))
 				VisualAsteroid():setPosition(ax + random(-500,500),ay + random(-500,500)):setSize(random(10,800))
@@ -304,7 +318,7 @@ function createRandomAlongArc(object_type, amount, x, y, distance, startArc, end
 			local ax = x + math.cos(radialPoint / 180 * math.pi) * pointDist
 			local ay = y + math.sin(radialPoint / 180 * math.pi) * pointDist
 			local obj = object_type():setPosition(ax,ay)
-			if obj.typeName == "Asteroid" then
+			if isObjectType(obj,"Asteroid") then
 				obj:setSize(random(10,800))
 				VisualAsteroid():setPosition(ax + random(-500,500),ay + random(-500,500)):setSize(random(10,800))
 				VisualAsteroid():setPosition(ax + random(-500,500),ay + random(-500,500)):setSize(random(10,800))
@@ -481,8 +495,10 @@ function handleDockedState()
 	end
     if comms_target == stationCamden then
     	addCommsReply(_("station-comms","What do you know about unusual readings around here?"),function()
-    		setCommsMessage(_("station-comms","The unusual readings happen in A2. They are sporadic, illogical, and creepy."))
+    		local reference_visual_asteroid = VisualAsteroid():setPosition(-51273, -88975):setSize(115)
+    		setCommsMessage(string.format(_("station-comms","The unusual readings happen in %s. They are sporadic, illogical, and creepy."),reference_visual_asteroid:getSectorName()))
     		addCommsReply(_("Back"), commsStation)
+    		reference_visual_asteroid:destroy()
     	end)
     end
 end
@@ -608,7 +624,24 @@ function handleUndockedState()
     end
     if comms_target == stationCamden then
     	addCommsReply(_("station-comms","What do you know about unusual readings around here?"),function()
-    		setCommsMessage(_("station-comms","The unusual readings happen in A2. They are sporadic, illogical, and creepy."))
+    		local reference_visual_asteroid = VisualAsteroid():setPosition(-51273, -88975):setSize(115)
+    		setCommsMessage(string.format(_("station-comms","The unusual readings happen in %s. They are sporadic, illogical, and creepy."),reference_visual_asteroid:getSectorName()))
+    		addCommsReply(_("Back"), commsStation)
+    		reference_visual_asteroid:destroy()
+    	end)
+    end
+    local highlight_stations = {
+    	[stationCity:getCallSign()] = 		_("station-comms","We've got most of the population living and working here. Our station design mimics the walled medieval area in the London of olde Earth. Nightly jousting. Check civic center for observation or participation requirements."),
+    	[stationChange:getCallSign()] =		_("station-comms","We take care of most of the financial business here. 'Change' refers to the Royal Exchange of London started on olde Earth. Drop by, we'll set you up with a good loan."),
+    	[stationFoundling:getCallSign()] =	_("station-comms","Foundling conducts medical research focusing on children. Our name honors Foundling Hospital, an orphanage established in London on olde Earth in 1739 by Captain Thomas Coram, a retired seaman. Many a young child owes their life to the results of our research. Maybe one of them will return someday to provide support for our ongoing research."),
+    	[stationCovent:getCallSign()] =		_("station-comms","Covent feeds most of the other stations in the area with the extensive hydroponic facility here. Covent Garden in olde Earth London inspired us to emulate their practice of growing and exchanging fruits, vegetables, and flowers. Prospective gardeners are always welcome to come get their hands dirty and their thumbs green."),
+    	[stationCheshire:getCallSign()] =	_("station-comms","Stay a while for a meal and a drink with us. We took our name from Ye Olde Cheshire Pub from London on olde Earth. Don't forget to tip your waiter (Human or otherwise)."),
+    	[stationTower:getCallSign()] =		_("station-comms","The wealthiest citizens live here. We welcome anyone with the appropriate wealth. Peons need not apply."),
+    }
+    if highlight_stations[comms_target:getCallSign()] ~= nil then
+    	addCommsReply(string.format(_("station-comms","Tell me about station %s"),comms_target:getCallSign()),function()
+    		string.format("")
+    		setCommsMessage(highlight_stations[comms_target:getCallSign()])
     		addCommsReply(_("Back"), commsStation)
     	end)
     end
@@ -647,15 +680,19 @@ function missionMessage(delta)
 end
 function camdenSensorReading(delta)
 	if player:isDocked(stationSomerset) then
-		player:addToShipLog(_("ordersAudio-shipLog", "Investigate unusual sensor readings near station Camden in A2"),"Magenta")
+		local reference_visual_asteroid = VisualAsteroid():setPosition(-51273, -88975):setSize(115)
+		player:addToShipLog(string.format(_("ordersAudio-shipLog", "Investigate unusual sensor readings near station Camden in %s"),reference_visual_asteroid:getSectorName()),"Magenta")
 		playSoundFile("audio/scenario/62/sa_62_London1.ogg")
-		secondaryOrders = _("orders-comms", "Investigate near station Camden in A2")
+		secondaryOrders = string.format(_("orders-comms", "Investigate near station Camden in %s"),reference_visual_asteroid:getSectorName())
 		plot1 = arriveA2
 		plot1name = "arriveA2"
+		reference_visual_asteroid:destroy()
 	end
 end
 function arriveA2(delta)
-	if player:getSectorName() == "A2" then
+	local px, py = player:getPosition()
+	if px > -60000 and px < -40000 and py > -100000 and py < -80000 then
+--	if player:getSectorName() == "A2" then
 		px, py = player:getPosition()
 		vx, vy = vectorFromAngle(315,random(10000,12000))
 		marleyArt = Artifact():setPosition(px+vx,py+vy):setModel("artifact2"):allowPickup(false):setDescriptions(_("scienceDescription-artifact", "Rusty Chain Link"),_("scienceDescription-artifact", "Translucent but glowing rusty chain link")):setRadarSignatureInfo(0,0,.9):setScanningParameters(1,1)
@@ -744,11 +781,13 @@ end
 --	plot1 Christmas past functions
 function startChristmasPast(delta)
 	if player:isDocked(stationSomerset) then
-		player:addToShipLog(string.format(_("ordersAudio-shipLog", "I'm guessing you handled whatever was in A2. Those unusual readings have disappeared. However, we show an unusually high level of chroniton particles near station Millbank in %s. Recommend you investigate."),stationMillbank:getSectorName()),"Magenta")
+		local reference_visual_asteroid = VisualAsteroid():setPosition(-51273, -88975):setSize(115)
+		player:addToShipLog(string.format(_("ordersAudio-shipLog", "I'm guessing you handled whatever was in %s. Those unusual readings have disappeared. However, we show an unusually high level of chroniton particles near station Millbank in %s. Recommend you investigate."),reference_visual_asteroid:getSectorName(),stationMillbank:getSectorName()),"Magenta")
 		playSoundFile("audio/scenario/62/sa_62_London2.ogg")
 		secondaryOrders = string.format(_("orders-comms", "Investigate chroniton particles near station Millbank in %s"),stationMillbank:getSectorName())
 		plot1 = arriveNearMillbank
 		plot1name = "arriveNearMillbank"
+		reference_visual_asteroid:destroy()
 	end
 end
 function arriveNearMillbank(delta)
@@ -840,7 +879,7 @@ function fezFleet(delta)
 end
 function destroyFezFleet(delta)
 	fezFleetCount = 0
-	for _, enemy in ipairs(fezList) do
+	for idx, enemy in ipairs(fezList) do
 		if enemy:isValid() then
 			fezFleetCount = fezFleetCount + 1
 		end
@@ -890,7 +929,7 @@ function destroyBelleFleet(delta)
 		victory("Exuari")
 	end
 	belleFleetCount = 0
-	for _, enemy in ipairs(belleList) do
+	for idx, enemy in ipairs(belleList) do
 		if enemy:isValid() then
 			belleFleetCount = belleFleetCount + 1
 		end
@@ -954,7 +993,7 @@ function arriveNearBedlam(delta)
 end
 function destroyCratchitFleet(delta)
 	cratchitFleetCount = 0
-	for _, enemy in ipairs(cratchitList) do
+	for idx, enemy in ipairs(cratchitList) do
 		if enemy:isValid() then
 			cratchitFleetCount = cratchitFleetCount + 1
 		end
@@ -984,6 +1023,9 @@ function destroyCratchitFleet(delta)
 	end
 end
 function timIll(delta)
+	local tim_time_left = formatTime(tim_life_time - getScenarioTime())
+	player:addCustomInfo("Relay","tim_timer_msg_hlm",string.format(_("tabRelay","Tim's life: %s"),tim_time_left))
+	player:addCustomInfo("Operations","tim_timer_msg_ops",string.format(_("tabOperations","Tim's life: %s"),tim_time_left))
 	if not timAboard then
 		if player:isDocked(stationBedlam) then
 			timAboard = true
@@ -1001,14 +1043,14 @@ function timIll(delta)
 		if getScenarioTime() > tim_half_life_time then
 			if halfMsg == nil then
 				halfMsg = "sent"
-				player:addToShipLog(string.format(_("shipLog", "[Bob Cratchit] Please hurry, the doctors say Tim has less than %i seconds to live"),math.floor(getScenarioTime() - tim_half_life_time)),"Yellow")
+				player:addToShipLog(string.format(_("shipLog", "[Bob Cratchit] Please hurry, the doctors say Tim has less than %i seconds to live"),math.floor(tim_life_time - getScenarioTime())),"Yellow")
 			end
 		end
 	else
 		if getScenarioTime() > tim_half_life_time then
 			if halfMsg == nil then
 				halfMsg = "sent"
-				player:addToShipLog(string.format(_("shipLog", "[Sick Bay] Tim has less than %i seconds to live"),math.floor(getScenarioTime() - tim_half_life_time)),"Magenta")
+				player:addToShipLog(string.format(_("shipLog", "[Sick Bay] Tim has less than %i seconds to live"),math.floor(tim_life_time - getScenarioTime())),"Magenta")
 			end
 		end
 		if friendTurkeySurprise:isValid() then
@@ -1022,6 +1064,8 @@ function timIll(delta)
 				else
 					player:addToShipLog(_("ordersAudio-shipLog", "[Turkey Surprise] We have transported Tim and our doctors are examining him"),"Cyan")
 					playSoundFile("audio/scenario/62/sa_62_Turkey3.ogg")
+					player:removeCustom("tim_timer_msg_hlm")
+					player:removeCustom("tim_timer_msg_ops")
 					plot1 = timHeal
 					plot1name = "timHeal"
 					secondaryOrders = _("orders-comms", "Protect Turkey Surprise")
@@ -1081,7 +1125,7 @@ function returnTim(delta)
 	end
 end
 function endChristmasPast(delta)
-	for _, enemy in ipairs(turkeyList) do
+	for idx, enemy in ipairs(turkeyList) do
 		enemy:destroy()
 	end
 	friendTurkeySurprise:destroy()
@@ -1576,8 +1620,14 @@ function update(delta)
 		return
 		--game paused
 	end
+	if name_introduction == nil then
+		name_introduction = "sent"
+		if player:getCallSign() ~= "HMS Scrooge" then
+			player:addToShipLog(string.format(_("intro-shipLog","Greetings, %s.\nYour ship is colloquially known as HMS Scrooge."),player:getCallSign()),"Magenta")
+		end
+	end
 	if not stationSomerset:isValid() then
-		globalMessage(string.format(_("msgMainscreen", "Somerset destroyed. %s dishonored and meaner. Christmas is ruined"),player:getCallSign()))
+		globalMessage(string.format(_("msgMainscreen", "Somerset destroyed. %s dishonored and meaner. Christmas is ruined."),player:getCallSign()))
 		victory("Kraylor")
 	end
 	if plot1 ~= nil then
