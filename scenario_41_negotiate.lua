@@ -55,8 +55,11 @@ require("cpu_ship_diversification_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
+	scenario_name = "Negotiate"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.0.1"
-	print(string.format("     -----     Scenario: Negotiate     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	spawn_enemy_diagnostic = false
 	env_obj_coordinate_diagnostic = false

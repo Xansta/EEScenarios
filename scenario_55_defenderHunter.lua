@@ -61,10 +61,12 @@ require("cpu_ship_diversification_scenario_utility.lua")
 --	Initialization routines  --
 -------------------------------
 function init()
-	wfv = "nowhere"		--wolf fence value - used for debugging
+	scenario_name = "Defender Hunter"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "11.0.1"
 	ee_version = "2024.12.08"
-	print(string.format("   ---   Scenario: Defender Hunter   ---   Version %s   ---   EE version: %s   ---   Tested with EE version %s   ---",scenario_version,getEEVersion(),ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
+	wfv = "nowhere"		--wolf fence value - used for debugging
 	if _VERSION ~= nil then
 		print(_VERSION)
 	end

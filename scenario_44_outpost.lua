@@ -62,8 +62,11 @@ require("generate_call_sign_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
+	scenario_name = "Doomed Outpost"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "2.0.0"
-	print(string.format("     -----     Scenario: Outpost     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	spawn_enemy_diagnostic = false
 	setVariations()	--numeric difficulty, Kraylor fortress size

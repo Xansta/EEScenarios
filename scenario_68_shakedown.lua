@@ -32,9 +32,11 @@ require("control_code_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
+	scenario_name = "Shakedown Cruise"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "0.0.4"
 	ee_version = "2023.06.17"
-	print(string.format("    ----    Scenario: Shakedown    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	setVariations()
 	setConstants()	--missle type names, template names and scores, deployment directions, player ship names, etc.

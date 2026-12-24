@@ -9,6 +9,11 @@ require("place_station_scenario_utility.lua")
 require("spawn_ships_scenario_utility.lua")
 require("comms_scenario_utility.lua")
 function init()
+	scenario_name = "Escort"
+	getScriptStorage():set("scenario_name", scenario_name)
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
+
 	setGlobals()
 	constructEnvironment()
 	setSpawnShipGlobals()

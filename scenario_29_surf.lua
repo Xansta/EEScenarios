@@ -48,9 +48,11 @@ require("generate_call_sign_scenario_utility.lua")
 require("comms_scenario_utility.lua")
 
 function init()
+	scenario_name = "Surf's Up!"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.0.9"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Surf's Up!    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end

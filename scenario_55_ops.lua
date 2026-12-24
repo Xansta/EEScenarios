@@ -47,9 +47,9 @@ require("comms_scenario_utility.lua")
 
 --	Initialization
 function init()
-	scenario_version = "0.0.4"
 	scenario_name = "Operations"
 	getScriptStorage():set("scenario_name", scenario_name)
+	scenario_version = "0.0.4"
 	ee_version = "2024.12.08"
 	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then

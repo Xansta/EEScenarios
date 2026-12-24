@@ -68,6 +68,11 @@ require("place_station_scenario_utility.lua")
 require("generate_call_sign_scenario_utility.lua")
 
 function init()
+	scenario_name = "Carrier and Fighters"
+	getScriptStorage():set("scenario_name", scenario_name)
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
+
 	mission_diagnostic = false
 	diagnostic = false
 	fleet_id_diagnostic = false

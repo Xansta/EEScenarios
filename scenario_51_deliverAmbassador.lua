@@ -18,9 +18,11 @@ require("spawn_ships_scenario_utility.lua")
 require("control_code_scenario_utility.lua")
 
 function init()
+	scenario_name = "Deliver Ambassador Gremus"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "5.0.3"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Deliver Ambassador Gremus    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print(_VERSION)
 	end

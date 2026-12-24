@@ -205,10 +205,13 @@ end
 --	Initialization  --
 ----------------------
 function init()
+	scenario_name = "Shoreline"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "2.0.3"
-	print(string.format("     -----     Scenario: Shoreline     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
-		print("Lue version:",_VERSION)
+		print("Lua version:",_VERSION)
 	end
 	diagnostic = false
 	game_end_statistics_diagnostic = false

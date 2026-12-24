@@ -67,9 +67,9 @@ require("utils.lua")  -- common math/geometry utility library
 require("place_station_scenario_utility.lua")
 require("cpu_ship_diversification_scenario_utility.lua")
 function init()
-	scenario_version = "2.0.0"
 	scenario_name = "Early Evaluation Exercise"
 	getScriptStorage():set("scenario_name", scenario_name)
+	scenario_version = "2.0.0"
 	ee_version = "2024.12.08"
 	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then

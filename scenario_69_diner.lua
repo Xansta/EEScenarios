@@ -29,8 +29,11 @@ require("generate_call_sign_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
+	scenario_name = ""
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.0.1"
-	print(string.format("     -----     Scenario: Diner     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	marauder_diagnostic = false
 	edward_talk_diagnostic = false

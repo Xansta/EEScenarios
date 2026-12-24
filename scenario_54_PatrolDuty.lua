@@ -150,9 +150,11 @@ end
 --	Initialization  --
 ----------------------
 function init()
+	scenario_name = "Patrol Duty"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "8.0.4"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Patrol Duty    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end

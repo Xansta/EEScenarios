@@ -71,10 +71,12 @@ require("sandbox/mappedRegions.lua")
 require("sandbox/playerShips.lua")
 --	scenario also needs border_defend_station.lua
 function init()
-	print("Empty Epsilon version: ",getEEVersion())
+	scenario_name = "Sandbox"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "9.9.1"
 	ee_version = "2024.12.08"
-	print(string.format("   ---   Scenario: Sandbox   ---   Version %s   ---   Tested with EE version %s   ---",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
+	print("Empty Epsilon version: ",getEEVersion())
 	if _VERSION ~= nil then
 		print("Lua version",_VERSION)	--Lua version
 	end

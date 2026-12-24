@@ -56,9 +56,11 @@ require("spawn_ships_scenario_utility.lua")
 require("control_code_scenario_utility.lua")
 
 function init()
+	scenario_name = "Unwanted Visitors"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "2.1.1"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Unwanted Visitors    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end

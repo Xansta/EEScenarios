@@ -39,9 +39,11 @@
 require("utils.lua")
 require("place_station_scenario_utility.lua")
 function init()
+	scenario_name = "Rescue Us!"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.5"
 	ee_version = "2023.06.17"
-	print(string.format("    ----    Scenario: Rescue Us!    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	stationList = {}			--friendly and neutral stations
 	friendlyStationList = {}	

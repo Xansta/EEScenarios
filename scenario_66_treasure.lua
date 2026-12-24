@@ -30,9 +30,10 @@ require("utils.lua")
 --	Initialization  --
 -- **************** --
 function init()
+	scenario_name = "Treasure Race"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.3.5"
 	ee_version = "2024.12.08"
-	scenario_name = "Treasure Race"
 	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)

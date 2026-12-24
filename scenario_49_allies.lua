@@ -24,9 +24,11 @@ require("place_station_scenario_utility.lua")
 --	Initialization  --
 ----------------------
 function init()
+	scenario_name = "Allies and Enemies"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "2.1.1"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Allies and Enemies    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end

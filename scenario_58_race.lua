@@ -30,8 +30,11 @@ require("place_station_scenario_utility.lua")
 --	Initialization  --
 ----------------------
 function init()
+	scenario_name = "Fermi 500"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "2.2.2"
-	print(string.format("     -----     Scenario: Fermi 500     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end

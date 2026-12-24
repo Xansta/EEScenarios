@@ -14,10 +14,10 @@
 require("utils.lua")
 --	Initialization functions
 function init()
-	scenario_version = "2.1.1"
-	ee_version = "2024.12.08"
 	scenario_name = "What the Dickens"
 	getScriptStorage():set("scenario_name", scenario_name)
+	scenario_version = "2.1.1"
+	ee_version = "2024.12.08"
 	storage = getScriptStorage()
 	storage.gatherStats = gatherStats
 	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))

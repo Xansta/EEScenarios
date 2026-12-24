@@ -16,6 +16,11 @@
 require("utils.lua")
 
 function init()
+	scenario_version = "Dec2022"
+	scenario_name = "Broken Glass"
+	getScriptStorage():set("scenario_name", scenario_name)
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 
   SetSettings()
 

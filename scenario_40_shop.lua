@@ -32,9 +32,11 @@ require("generate_call_sign_scenario_utility.lua")
 require("cpu_ship_diversification_scenario_utility.lua")
 
 function init()
+	scenario_name = "Shop Til You Drop"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.0.2"
 	ee_version = "2023.06.17"
-	print(string.format("    ----    Scenario: Shop Til You Drop    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	spew_function_diagnostic = false
 	spray_forth_diagnostic = false

@@ -52,8 +52,11 @@ require("place_station_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
+	scenario_name = "The Omicron Plague"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.0.2"
-	print(string.format("     -----     Scenario: Omicron     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	spawn_enemy_diagnostic = false
 	setVariations()	--numeric difficulty, Kraylor fortress size

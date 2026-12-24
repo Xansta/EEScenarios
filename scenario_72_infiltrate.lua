@@ -36,9 +36,11 @@ require("generate_call_sign_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
+	scenario_name = "Infiltrate"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "0.1.1"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Infiltrate    ----    Version %s    ----    Tested wuth EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	setVariations()	--numeric difficulty, Kraylor fortress size
 	setConstants()	--missle type names, template names and scores, deployment directions, player ship names, etc.

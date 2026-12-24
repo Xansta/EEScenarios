@@ -71,10 +71,12 @@ require("comms_scenario_utility.lua")
 require("spawn_ships_scenario_utility.lua")
 
 function init()
+	scenario_name = "Defenders or Pirates"
+	getScriptStorage():set("scenario_name", scenario_name)
 	loot_button_diagnostic = false
 	scenario_version = "1.0.1"
 	ee_version = "2024.12.08"
-	print(string.format("    ----    Scenario: Defenders or Pirates    ----    Version %s    ----    Tested with EE version %s    ----",scenario_version,ee_version))
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end

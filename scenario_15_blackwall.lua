@@ -14,8 +14,11 @@ require("utils.lua")
 require("cpu_ship_diversification_scenario_utility.lua")
 
 function init()
+	scenario_name = "The Black Wall"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "0.7.3"
-	print(string.format("     -----     Scenario: Black Wall     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
 	print(_VERSION)
 	win_condition_diagnostic = false
 	constructEnvironment()

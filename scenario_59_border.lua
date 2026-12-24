@@ -58,9 +58,12 @@ require("cpu_ship_diversification_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
-	popupGMDebug = "once"
+	scenario_name = "Borderline Fever"
+	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "5.6.2"
-	print(string.format("     -----     Scenario: Borderline Fever     -----     Version %s     -----",scenario_version))
+	ee_version = "????.??.??"
+	print(string.format("    ----    Scenario: %s    ----    Version %s    ----    Tested with EE version %s    ----",scenario_name,scenario_version,ee_version))
+	popupGMDebug = "once"
 	if _VERSION ~= nil then
 		print("Lua version:",_VERSION)
 	end
