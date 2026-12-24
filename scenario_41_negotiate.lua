@@ -4004,7 +4004,7 @@ function ratifyNegotiatedTerms()
 						if valid_stations then
 							setCommsMessage(_("negotiate_comms","Negotiated terms ratified."))
 							local final_stats = finalStats()
-							globalMessage(string.format("%s\n%s",outcome.closing_message,final_stats)
+							globalMessage(string.format("%s\n%s",outcome.closing_message,final_stats))
 							if outcome.defeat then
 								victory(primary_enemy_faction)
 							else
@@ -9167,7 +9167,7 @@ function checkNegotiation()
 			p.negotiation_timer_rel = "negotiation_timer_rel"
 			p:addCustomInfo("Relay",p.negotiation_timer_rel,string.format(_("negotiationTime_tabRelay","Negotiation: %s"),remaining_negotiation_time),4)
 			p.negotiation_timer_ops = "negotiation_timer_ops"
-			p:addCustomInfo("Operations",p.negotiation_timer_ops,string.format(_("negotiationTime_tabOperations","Negotiation: %s",remaining_negotiation_time),4)
+			p:addCustomInfo("Operations",p.negotiation_timer_ops,string.format(_("negotiationTime_tabOperations","Negotiation: %s",remaining_negotiation_time),4))
 		end
 	end
 end
