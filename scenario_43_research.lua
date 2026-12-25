@@ -59,7 +59,7 @@ require("cpu_ship_diversification_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
-	scenario_name = ""
+	scenario_name = "Revelatory Research"
 	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "0.0.1"
 	ee_version = "????.??.??"

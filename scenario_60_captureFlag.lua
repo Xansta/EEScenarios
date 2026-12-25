@@ -44,7 +44,7 @@ require("place_station_scenario_utility.lua")
 require("generate_call_sign_scenario_utility.lua")
 
 function init()
-	scenario_name = ""
+	scenario_name = "Capture the Flag"
 	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "2.0.1"
 	ee_version = "????.??.??"

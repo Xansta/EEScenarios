@@ -23,7 +23,7 @@ require("place_station_scenario_utility.lua")
 --	Initialization routines  --
 -------------------------------
 function init()
-	scenario_name = ""
+	scenario_name = "Escape"
 	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "5.2.2"
 	ee_version = "2024.12.08"

@@ -29,7 +29,7 @@ require("generate_call_sign_scenario_utility.lua")
 -- Initialization --
 --------------------
 function init()
-	scenario_name = ""
+	scenario_name = "Moe's Diner"
 	getScriptStorage():set("scenario_name", scenario_name)
 	scenario_version = "1.0.1"
 	ee_version = "????.??.??"
